@@ -122,6 +122,14 @@ h2 { font: 700 30px/1.15 var(--font-display); letter-spacing: -0.01em; margin: 0
 .media.portrait img.fill { object-fit: cover; filter: blur(18px) brightness(.9); transform: scale(1.15); }
 .media.portrait img.fit { object-fit: contain; }
 .media.has-img video { position: absolute; inset: 0; object-fit: contain; }
+/* Drone card: the render fades into an X-ray of the electronics on hover (tap in the detail view) */
+.media.xray { background: #0f1218; }
+.media.xray img.xr { opacity: 0; transition: opacity .6s ease; }
+.project:hover .media.xray img.xr, .media.xray:hover img.xr, .media.xray.on img.xr { opacity: 1; }
+.media.xray .chip { position: absolute; left: 10px; bottom: 10px; z-index: 1; display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #c9d0dc; background: rgba(15, 18, 24, .62); border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; padding: 6px 10px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none; transition: color .3s, border-color .3s; }
+.media.xray .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.project:hover .media.xray .chip, .media.xray:hover .chip, .media.xray.on .chip { color: #ff8a5c; border-color: rgba(255, 106, 51, .55); }
+.panel .media.xray { cursor: pointer; }
 .tag-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
 .award { font: 500 11px/1 var(--font-mono); letter-spacing: .04em; padding: 5px 8px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-ink); }
 .status { font: 500 11px/1 var(--font-mono); padding: 5px 8px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
@@ -242,7 +250,7 @@ footer { padding-block: 32px 48px; border-top: 1px solid var(--line); font: 12px
   .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
   .js .reveal.in { opacity: 1; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile img, .media.xray img.xr { transition: none; } }
 
 /* Clickable cards + detail view */
 .project { cursor: pointer; transition: border-color .15s, transform .15s; }
@@ -562,7 +570,7 @@ body.locked { overflow: hidden; }
     <h3 class="sub more-title" id="sub-more">More projects</h3>
     <div class="grid" id="more">
       <article class="project compact reveal" id="p-drone" data-id="drone" data-tags="elec">
-        <div class="media has-img"><img src="media/hotswap-3d.jpg" alt="3D render of the hot-swap PCB: two XT60 battery inputs at the front, four MOSFETs, a bulk capacitor and the XT60 output at the back" loading="lazy" style="background:#000;object-fit:contain"></div>
+        <div class="media has-img xray"><img src="media/drone-card.jpg" alt="Render of the full drone from the team's Fusion CAD: four arms with motors and propellers, the Pixhawk and Jetson carrier board on top and the camera gimbal underneath" loading="lazy"><img class="xr" src="media/drone-card-xray.jpg" alt="" aria-hidden="true" loading="lazy"><span class="chip" aria-hidden="true">X-ray</span></div>
         <div>
           <div class="tag-row"><span class="status">In progress · Electronics Lead</span></div>
           <h3>Competition drone, EPFL Xplore</h3>
@@ -584,6 +592,11 @@ body.locked { overflow: hidden; }
   <li>Designing an electrical hot-swap system so the batteries can be changed without powering the drone down.</li>
   <li>Next, I plan to work on navigation and embedded software.</li>
 </ul>
+<h4>The drone</h4>
+<p>A quadcopter built around two plates, four tubular arms and TPU feet. The avionics sit on top: the Pixhawk 6X and the Jetson Orin Nano share one carrier board. Under it, between the plates, are the PM03D power module and a Tekko32 4-in-1 ESC. The battery hangs below the frame, and the camera gimbal sits under the front. The renders come straight from the team's assembly in Fusion.</p>
+<figure class="shot"><img src="media/drone-xray.jpg" alt="X-ray render of the drone: the frame, arms and feet faded to translucent blue, with the electronics left solid: carrier board with the Pixhawk and Jetson on top, power module and ESC below it, battery under the frame and the four motors" loading="lazy" style="background:#0f1218"><figcaption>X-ray view: the airframe faded out, the electronics left solid. Carrier board on top, power module and 4-in-1 ESC below it, battery under the frame, one motor at the end of each arm.</figcaption></figure>
+<figure class="shot"><img src="media/drone-avionics.jpg" alt="Close-up render of the avionics bay: the Pixhawk and Jetson carrier board with the Jetson's heatsink and fan, the receiver and telemetry radio in a printed bay behind it, and the power module's XT connectors below" loading="lazy" style="background:#0f1218"><figcaption>The avionics bay: the Pixhawk–Jetson carrier board and the Jetson's fan, the receiver and telemetry radio in their printed bay behind it, and the power module's XT connectors underneath.</figcaption></figure>
+<figure class="shot"><img src="media/drone-front.jpg" alt="Front render of the drone: propellers on top of the motors, the electronics stack in the middle, the camera gimbal underneath and the four TPU feet" loading="lazy" style="background:#0f1218"><figcaption>Front view: the electronics stack in the middle, the gimbal underneath and the TPU feet.</figcaption></figure>
 <h4>Architecture</h4>
 <div class="flow"><span>2 × 6S batteries</span><i>→</i><span>Hot-swap + power module</span><i>→</i><span>12 V / 5 V rails</span><i>→</i><span>Pixhawk 6X · Jetson Orin Nano · ESCs · 4 LiDARs</span></div>
 <p>The Pixhawk 6X handles flight control, while the Jetson Orin Nano runs on-board perception and autonomy using four LiDARs.</p>
@@ -596,6 +609,7 @@ body.locked { overflow: hidden; }
   <li>SMCJ26A TVS diode on the bus against voltage spikes when a pack is plugged in.</li>
   <li>Large copper pours for the battery and bus current, with each battery's area kept separate.</li>
 </ul>
+<figure class="shot"><img src="media/hotswap-3d.jpg" alt="3D render of the hot-swap PCB: two XT60 battery inputs at the front, four MOSFETs, a bulk capacitor and the XT60 output at the back" loading="lazy" style="background:#000"><figcaption>The hot-swap board in 3D: the two XT60 battery inputs at the front, the XT60 bus output at the back.</figcaption></figure>
 <figure class="shot"><img src="media/hotswap-schematic.png" alt="Hot-swap schematic: two XT60 inputs, each with an LM74700 ideal-diode controller driving two parallel MOSFETs onto a common bus, plus bus capacitors, a TVS diode and the XT60 output" loading="lazy" style="background:#fff"><figcaption>Schematic: one LM74700 ideal-diode stage per battery, both feeding the common bus.</figcaption></figure>
 <figure class="shot"><img src="media/hotswap-layout.jpg" alt="Hot-swap PCB layout, top copper layer" loading="lazy"><figcaption>Top layer layout: battery inputs at the bottom, MOSFETs in the middle, bus capacitors, TVS and output at the top.</figcaption></figure>
 <figure class="shot"><img src="media/hotswap-render.jpg" alt="Hot-swap PCB rendered from above without the connectors" loading="lazy"><figcaption>The bare board seen from above (EasyEDA).</figcaption></figure>
@@ -987,6 +1001,9 @@ body.locked { overflow: hidden; }
       if (e.target.closest('a')) return;
       openProject(card.dataset.id, true);
     });
+  });
+  panelMedia.addEventListener('click', function (e) {
+    var x = e.target.closest('.media.xray'); if (x) x.classList.toggle('on');
   });
   document.getElementById('close').addEventListener('click', function () { closeProject(true); });
   overlay.addEventListener('click', function (e) { if (e.target === overlay) closeProject(true); });
