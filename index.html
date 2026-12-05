@@ -90,6 +90,9 @@ h1 { font: 700 clamp(40px, 6vw, 64px)/1.02 var(--font-display); letter-spacing: 
 .tile.light img { object-fit: contain; background: #fff; padding: 8px 8px 36px; }
 .tile span { position: absolute; left: 8px; bottom: 8px; font: 500 12px/1 var(--font-mono); padding: 6px 8px; border-radius: 5px; background: rgba(15,18,24,.78); color: #fff; }
 .tile:hover img { transform: scale(1.04); }
+.tile.wide { grid-column: 1 / -1; aspect-ratio: 13 / 5; background: #0f1218; }
+.tile img.xr { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease, transform .3s; }
+.tile:hover img.xr, .tile:focus-visible img.xr { opacity: 1; }
 
 /* Numbers strip */
 .numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-bottom: 56px; overflow: hidden; }
@@ -335,6 +338,7 @@ body.locked { overflow: hidden; }
       <a class="tile" href="#helioscan"><img src="media/helioscan-sim.jpg" alt="HelioScan drone inspecting solar panels in simulation"><span>HelioScan</span></a>
       <a class="tile" href="#rover"><img src="media/rover-photo.jpg" alt="The autonomous rover with its gripper arm"><span>Autonomous rover</span></a>
       <a class="tile light" href="#launcher"><img src="media/launcher-iso.jpg" alt="CAD model of the squash ball launcher"><span>Squash ball launcher</span></a>
+      <a class="tile wide" href="#drone"><img src="media/drone-tile.jpg" alt="Render of the EPFL Xplore competition drone, with the Pixhawk and Jetson carrier board on top"><img class="xr" src="media/drone-tile-xray.jpg" alt="" aria-hidden="true"><span>Xplore drone</span></a>
     </div>
   </header>
 
